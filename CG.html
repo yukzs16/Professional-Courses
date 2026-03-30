@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Career Paths</title>
+
+<style>
+body {
+  font-family: Arial;
+  background: #f4f6f8;
+  margin: 0;
+  text-align: center;
+}
+
+/* HEADER */
+header {
+  background: #4a90e2;
+  color: white;
+  padding: 20px;
+  font-size: 28px;
+}
+
+/* SECTION */
+section {
+  margin: 40px auto;
+  max-width: 1100px;
+}
+
+/* GRID */
+.card-container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 25px;
+}
+
+/* CARD */
+.card {
+  background: white;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+
+  opacity: 0;
+  transform: translateY(50px);
+  transition: all 0.6s ease;
+}
+
+/* ACTIVE (triggered by JS) */
+.card.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HOVER */
+.card:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* IMAGE */
+.card img {
+  width: 100px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+/* CLICK EFFECT */
+.card:active {
+  transform: scale(0.97);
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .card-container {
+    grid-template-columns: 1fr;
+  }
+}
+</style>
+
+</head>
+
+<body>
+
+<header>PROFESSIONAL CAREER PATHS</header>
+
+<section>
+<h2>Competitive Exams</h2>
+
+<div class="card-container">
+  <div class="card">
+      <a href="Proffesional Couurses.html"><img src="https://cdn-icons-png.flaticon.com/512/3774/3774299.png"></a>
+    <h3>Doctor</h3>
+    <p>Exam: NEET</p>
+    <p>Applicants: 25L</p>
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/1055/1055687.png">
+    <h3>Engineer</h3>
+    <p>Exam: JEE</p>
+    <p>Applicants: 12L</p>
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/4149/4149676.png">
+    <h3>Scientist</h3>
+    <p>Exam: JEE</p>
+    <p>Applicants: 10L</p>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Government Jobs</h2>
+
+<div class="card-container">
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/3135/3135715.png">
+    <h3>IAS</h3>
+    <p>Exam: UPSC</p>
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995574.png">
+    <h3>IPS</h3>
+    <p>Exam: UPSC</p>
+  </div>
+
+  <div class="card">
+    <img src="https://cdn-icons-png.flaticon.com/512/1995/1995565.png">
+    <h3>IFS</h3>
+    <p>Exam: UPSC</p>
+  </div>
+</div>
+</section>
+
+<script>
+
+/* SELECT ALL CARDS */
+const cards = document.querySelectorAll(".card");
+
+/* FUNCTION TO SHOW CARDS ON SCROLL */
+function showCards() {
+  const triggerBottom = window.innerHeight * 0.85;
+
+  cards.forEach((card, index) => {
+    const cardTop = card.getBoundingClientRect().top;
+
+    if (cardTop < triggerBottom) {
+      setTimeout(() => {
+        card.classList.add("show");
+      }, index * 150); // stagger effect
+    }
+  });
+}
+
+/* RUN ON SCROLL */
+window.addEventListener("scroll", showCards);
+
+/* RUN ON LOAD */
+showCards();
+
+</script>
+
+</body>
+</html>
